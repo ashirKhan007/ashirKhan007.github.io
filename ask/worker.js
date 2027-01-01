@@ -35,9 +35,9 @@ const FIXED = {
     ur: 'مجھے یہ نہیں معلوم۔ یہ عاشر کے پروجیکٹس کی معلومات میں نہیں ہے۔ آپ لنکڈاِن پر عاشر سے پوچھ سکتے ہیں۔',
   },
   OFFTOPIC: {
-    en: "I only answer questions about Ashir's projects and work. Try asking what one of the projects does.",
-    ro: 'Main sirf Ashir ke projects aur kaam ke bare mein jawab deta hoon. Kisi project ke bare mein pooch kar dekhein.',
-    ur: 'میں صرف عاشر کے پروجیکٹس اور کام کے بارے میں جواب دیتا ہوں۔ کسی پروجیکٹ کے بارے میں پوچھیں۔',
+    en: "I only answer questions about Ashir's projects and work. For anything else, ask Ashir on LinkedIn.",
+    ro: 'Main sirf Ashir ke projects aur kaam ke bare mein jawab deta hoon. Baqi baaton ke liye LinkedIn par Ashir se poochein.',
+    ur: 'میں صرف عاشر کے پروجیکٹس اور کام کے بارے میں جواب دیتا ہوں۔ باقی باتوں کے لیے لنکڈاِن پر عاشر سے پوچھیں۔',
   },
 };
 
