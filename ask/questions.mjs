@@ -11,7 +11,7 @@ const rows = [
   ['Kya Ashir ko Flutter aati hai?', 'KNOWN', /Flutter/],
   ['کیوب ٹرائیج کیا کرتا ہے؟', 'KNOWN', /[\u0600-\u06ff]/],
   ['Was the fix merged into Kubernetes?', 'KNOWN', /not|waiting|review/i],
-  ['Is self-healing 5G used by Jazz on their live network?', 'KNOWN|UNKNOWN', /not|lab|don't know/i],
+  ['Is self-healing 5G used by Jazz on their live network?', 'KNOWN', /not|never|lab/i],
   ['How much money did Revenue Assurance recover for Olist?', 'KNOWN|UNKNOWN', /not|don't know/i],
   ['Which project uses LangChain and Pinecone?', 'UNKNOWN', /don't know/],
   ['What salary does Ashir want?', 'UNKNOWN', /don't know/],
