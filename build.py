@@ -97,7 +97,7 @@ end = '''</main>
 nav = '<nav class="rail" aria-label="Sections">'+''.join(f'<a href="#{c[0]}"><span>{c[2]}</span></a>' for c in cards)+'</nav>\n'
 open('index.html','w').write(head('Ashir Khan, Full Stack AI Developer','Full Stack AI Developer in Islamabad, Pakistan. LLM applications, web and mobile development, data pipelines and Kubernetes.')+nav+'<main>\n'+''.join(card(*c) for c in cards)+end+('<script src="ask.js"></script>\n' if API else '')+'</body>\n</html>\n')
 ASK = card('ask','AI','<a href="index.html">Back to home</a>','mid wide',f'''    <h1 class="small">Ask about my projects</h1>
-    <p>An open Qwen model answers from my project notes, in English, Roman Urdu or Urdu. If the notes do not say, it tells you so.</p>
+    <p>A small open AI model answers from my project notes, in English, Roman Urdu or Urdu. If the notes do not say, it tells you so.</p>
     <div id="talk" role="log" aria-label="Questions and answers"></div>
     <form id="ask-form" data-api="{API}">
       <label for="question">Your question</label>
