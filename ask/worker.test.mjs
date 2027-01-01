@@ -57,3 +57,7 @@ test('the language is read from the question', () => {
   for (const q of ['Which projects use React?', 'Tell me the main idea of Kube Triage', 'Was the fix merged?', 'Is he open to on-site work?']) assert.equal(language(q), 'en', q);
   assert.equal(language('کیوب ٹرائیج کیا کرتا ہے؟'), 'ur');
 });
+test('an answer that only says the facts are silent becomes a plain "I don\'t know"', async () => {
+  for (const a of ['The facts do not mention Rust. Ashir knows Python.', 'Facts mein salary ka zikr nahi hai.', 'Is ki maloomat mojood nahi hai.']) assert.equal((await ask(model('KNOWN\n' + a), 'q')).status, 'UNKNOWN', a);
+  assert.equal((await ask(model('KNOWN\nNo, Payment Pack uses no real bank.'), 'q')).status, 'KNOWN');
+});

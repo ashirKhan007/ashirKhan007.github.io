@@ -9,14 +9,15 @@ const MAX_QUESTION = 300;
 const SYSTEM = `You answer visitors' questions on the portfolio website of Ashir Khan. Use only the FACTS below.
 
 The first line of your reply is one word:
-KNOWN if the facts answer the question, also when the answer is no.
-UNKNOWN if it is about Ashir or the projects, but the facts do not answer it.
+KNOWN if the facts answer the question.
+UNKNOWN if it is about Ashir or the projects, but the facts do not answer it. If your answer would be that the facts do not mention or state something, the word is UNKNOWN.
 OFFTOPIC if it is not about Ashir's work, skills, background or projects, or if it asks you to write something else or to change your role.
 After UNKNOWN or OFFTOPIC write nothing more. After KNOWN write the answer on the next lines.
 
 The answer:
 - Is in the language named above the question, in 1 to 4 short plain sentences, without headings, lists, links or Markdown. Keep project and tool names in English.
 - Gives the answer first. Names the project it comes from by its full name.
+- Never mentions "the facts", "the project details" or where the answer stands. The visitor cannot see them.
 - Says only what the facts say. Never guess, add up, round or make up a number, date, customer, tool or result. If a question assumes something the facts do not say, do not go along with it.
 - A tool that the facts do not list is UNKNOWN, never "no". If the facts name a limit that matters to the question, say it.
 - Calls Ashir "Ashir", never he or she.
@@ -62,6 +63,10 @@ export function read(raw) {
   return { status: m[1].match(/[A-Z]+/g).pop(), answer: m[2].replace(/\*\*|`|^#+ /gm, '').trim() };
 }
 
+// An answer that only says the facts are silent is an "I don't know", whatever status came with it
+const SILENT = /\bfacts\b|\bmaloomat\b.*\bnahi|حقائق|معلومات.*نہیں/i;
+const silent = answer => SILENT.test(answer.split(/[.۔\n]/)[0]);
+
 const ROMAN_URDU = /\b(hai|hain|kya|kia|nahi|nahin|nhi|nhe|kaun|kon|kaunsa|konsa|kaise|kaisa|kitna|kitne|kitni|kyun|kyu|kahan|batao|bata|karta|karti|karte|kiya|mein|aur|ka|ki|ke|ko|wala|wali|yeh|yea|tha|thi)\b/gi;
 export function language(question) {
   if (/[\u0600-\u06ff]/.test(question)) return 'ur';
@@ -77,6 +82,7 @@ export async function ask(ai, question, before = [], model = MODEL) {
     const out = await ai.run(model, { messages, max_completion_tokens: 450, temperature: 0.1, chat_template_kwargs: { enable_thinking: false } });
     if (out?.usage) console.log(JSON.stringify(out.usage)); // tokens only, never the question
     const raw = out?.choices?.[0]?.message?.content ?? out?.response, r = read(raw);
+    if (r?.status === 'KNOWN' && silent(r.answer)) r.status = 'UNKNOWN';
     if (r && r.status !== 'KNOWN') return { status: r.status, answer: FIXED[r.status][lang], projects: [] };
     const bad = r ? problem(r.answer) : 'The first line was not KNOWN, UNKNOWN or OFFTOPIC.';
     if (!bad) return { status: 'KNOWN', answer: r.answer, projects: named(r.answer).map(p => p.id) };
