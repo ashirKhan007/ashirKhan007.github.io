@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Projects by Ashir Khan</title>
+<meta name="description" content="Eight public projects in AI, data, web and cloud by Ashir Khan, with test results and code.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Projects by Ashir Khan">
+<meta property="og:description" content="Eight public projects in AI, data, web and cloud by Ashir Khan, with test results and code.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<button id="theme" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+<main>
+  <section id="all" class="card mid wide">
+    <i class="hole"></i><i class="hole"></i><i class="hole"></i><i class="hole"></i>
+    <p class="top"><b>C2</b> <span><a href="index.html">Back to home</a></span><i class="led"></i></p>
+    <h1 class="small">All projects</h1>
+    <p>The results come from recorded tests, and all the code is public.</p>
+    <ul class="grid">
+      <li><img src="img/incident-copilot.webp" width="900" height="640" loading="lazy" alt="A drone inspecting a payment shop that has failed">
+        <h3>Incident Copilot</h3>
+        <p>AI incident response for Kubernetes. A rule engine and a self-hosted LLM find the root cause, a person approves the fix, and a failed fix is rolled back.</p>
+        <p class="result">Correct on 7 of 8 unseen failures, with no wrong fix</p>
+        <p class="soft">Python, FastAPI, Kubernetes, Qwen on llama.cpp</p>
+        <p class="go"><a href="https://github.com/ashirKhan007/incident-copilot">Code on GitHub</a></p>
+      </li>
+      <li><img src="img/self-healing-5g.webp" width="900" height="640" loading="lazy" alt="A radio tower sending signal to two phones">
+        <h3>Self-healing 5G</h3>
+        <p>A phone can show full signal and still have no internet. This controller detects the lost session in a 5G core lab and reconnects the phone.</p>
+        <p class="result">Simulated phones back online in under 40 seconds</p>
+        <p class="soft">TypeScript, Node.js, Open5GS, Kubernetes</p>
+        <p class="go"><a href="https://ashirkhan007.github.io/self-healing-5g/">Watch in 3D</a><a href="https://github.com/ashirKhan007/self-healing-5g">Code on GitHub</a></p>
+      </li>
+      <li><img src="img/revenue-assurance.webp" width="900" height="640" loading="lazy" alt="Parcels on a conveyor belt, one of them marked at the check gate">
+        <h3>Marketplace Revenue Assurance</h3>
+        <p>An ELT pipeline that compares marketplace orders with their payments and turns each problem into a case for a person to review.</p>
+        <p class="result">3,218 cases from nearly 100,000 orders in the public Olist dataset</p>
+        <p class="soft">PostgreSQL, dbt, Airflow, Python, Streamlit</p>
+        <p class="go"><a href="https://github.com/ashirKhan007/revenue-assurance">Code on GitHub</a></p>
+      </li>
+      <li><img src="img/payment-pack.webp" width="900" height="640" loading="lazy" alt="A phone with a paid QR code beside a tea stall">
+        <h3>Payment Pack</h3>
+        <p>A lab sample that keeps payments working after mobile data runs out, while the rest of the internet stays off.</p>
+        <p class="result">Ten taps on Pay take the money once</p>
+        <p class="soft">Node.js, TypeScript, React, PostgreSQL</p>
+        <p class="go"><a href="https://github.com/ashirKhan007/payment-pack">Code on GitHub</a></p>
+      </li>
+      <li><img src="img/fake-customer.webp" width="900" height="640" loading="lazy" alt="A contact form sending a letter to a letter box">
+        <h3>Fake Customer</h3>
+        <p>Sends a website's contact form like a real visitor, checks that the email arrives, and explains why if it does not.</p>
+        <p class="result">No wrong cause in 54 lab checks</p>
+        <p class="soft">Python, browser automation, Helm, Grafana</p>
+        <p class="go"><a href="https://github.com/ashirKhan007/fake-customer">Code on GitHub</a></p>
+      </li>
+      <li><img src="img/telco-5g-gitops.webp" width="900" height="640" loading="lazy" alt="Server racks connected to a radio tower">
+        <h3>Telco 5G GitOps</h3>
+        <p>A 5G core lab deployed by Argo CD and broken on purpose in CI, to measure what really recovers.</p>
+        <p class="result">Five failure drills on every push to main</p>
+        <p class="soft">Argo CD, Jenkins, Prometheus, Grafana</p>
+        <p class="go"><a href="https://github.com/ashirKhan007/telco-5g-gitops">Code on GitHub</a></p>
+      </li>
+      <li><img src="img/ingress-to-gateway.webp" width="900" height="640" loading="lazy" alt="A rickshaw driving from an old gate to a new gate">
+        <h3>Ingress to Gateway</h3>
+        <p>Moves a demo shop from the retired ingress-nginx to Gateway API in steps, with automatic rollback.</p>
+        <p class="result">0 of 375 shopping trips failed during the move</p>
+        <p class="soft">Kubernetes, Envoy Gateway, Python</p>
+        <p class="go"><a href="https://github.com/ashirKhan007/ingress-to-gateway">Code on GitHub</a></p>
+      </li>
+      <li><img src="img/kube-triage.webp" width="900" height="640" loading="lazy" alt="A magnifying glass over a stack of parcels">
+        <h3>Kube Triage</h3>
+        <p>Reads a failing pod's status, events and logs, masks private data, then explains the likely cause.</p>
+        <p class="result">Still answers from its rules when the AI is down</p>
+        <p class="soft">FastAPI, LLM API, Kubernetes, Terraform</p>
+        <p class="go"><a href="https://github.com/ashirKhan007/kube-triage">Code on GitHub</a></p>
+      </li>
+    </ul>
+  </section>
+  <section id="open" class="card mid wide">
+    <i class="hole"></i><i class="hole"></i><i class="hole"></i><i class="hole"></i>
+    <p class="top"><b>PR</b> <span>Open source</span><i class="led"></i></p>
+    <h2>Open source contributions</h2>
+    <ul class="points">
+      <li><b>Kubernetes ingress2gateway:</b> a warning for a certificate setup that stops gRPC apps from connecting. <a href="https://github.com/kubernetes-sigs/ingress2gateway/pull/437">Pull request submitted</a></li>
+      <li><b>Gradiant 5G charts:</b> a fix for an autoscaler that points at the wrong kind of workload. <a href="https://github.com/Gradiant/5g-charts/pull/256">Pull request submitted</a></li>
+    </ul>
+    <p class="soft">The 5G labs use Open5GS, UERANSIM and Gradiant charts, with simulated phones. Payment Pack uses made-up money. Projects were built with AI-assisted development.</p>
+  </section>
+</main>
+<footer>Ashir Khan, Islamabad. Built with AI-assisted development.</footer>
+<script src="site.js"></script>
+</body>
+</html>

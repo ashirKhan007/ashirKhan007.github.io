@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Ashir Khan, Full Stack AI Developer</title>
+<meta name="description" content="Full Stack AI Developer in Islamabad, Pakistan. LLM applications, web and mobile development, data pipelines and Kubernetes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Ashir Khan, Full Stack AI Developer">
+<meta property="og:description" content="Full Stack AI Developer in Islamabad, Pakistan. LLM applications, web and mobile development, data pipelines and Kubernetes.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<button id="theme" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+<nav class="rail" aria-label="Sections"><a href="#start"><span>Start here</span></a><a href="#about"><span>About me</span></a><a href="#projects"><span>My projects</span></a><a href="#experience"><span>Experience</span></a><a href="#skills"><span>Skills</span></a><a href="#education"><span>Education</span></a><a href="#contact"><span>Contact me</span></a></nav>
+<main>
+  <section id="start" class="card mid">
+    <i class="hole"></i><i class="hole"></i><i class="hole"></i><i class="hole"></i>
+    <p class="top"><b>C0</b> <span>Start here</span><i class="led"></i></p>
+    <h1>Ashir Khan</h1>
+    <p class="role">Full Stack AI Developer</p>
+    <p class="acts"><span class="key"><a href="projects.html"><span>See projects</span><i></i></a></span><a href="#contact">Get in contact</a></p>
+    <div class="bar" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div>
+    <p class="facts"><span>Based in <b>Islamabad, Pakistan</b></span> <span>Stack <b>Python, TypeScript, React</b></span> <span>Work <b>On-site or remote</b></span></p>
+  </section>
+  <section id="about" class="card left">
+    <i class="hole"></i><i class="hole"></i><i class="hole"></i><i class="hole"></i>
+    <p class="top"><b>C1</b> <span>About me</span><i class="led"></i></p>
+    <h2>AI that holds up beyond the demo</h2>
+    <p>I am a Full Stack AI Developer with more than 6 years of experience building software for web, mobile and cloud. My focus is on AI systems that are backed by evidence, tested against failures they have never seen, and supported by solid engineering from the database to the interface.</p>
+    <p>My foundation is in Flutter and WordPress development, where I turned Figma designs into pixel-perfect, responsive apps and websites with smooth animations. Today I combine that eye for detail with Python, TypeScript, React and Node.js to deliver complete AI products.</p>
+    <dl class="rows"><div><dt>Specialism</dt><dd>LLM applications, AI automation, evaluation</dd></div><div><dt>Also</dt><dd>Web, mobile, data and cloud</dd></div></dl>
+  </section>
+  <section id="projects" class="card right wide">
+    <i class="hole"></i><i class="hole"></i><i class="hole"></i><i class="hole"></i>
+    <p class="top"><b>C2</b> <span>My projects</span><i class="led"></i></p>
+    <h2>What I have built</h2>
+    <ul class="grid">
+      <li><img src="img/incident-copilot.webp" width="900" height="640" loading="lazy" alt="A drone inspecting a payment shop that has failed">
+        <h3>Incident Copilot</h3>
+        <p>AI incident response for Kubernetes. A rule engine and a self-hosted LLM find the root cause, a person approves the fix, and a failed fix is rolled back.</p>
+        <p class="result">Correct on 7 of 8 unseen failures, with no wrong fix</p>
+        <p class="soft">Python, FastAPI, Kubernetes, Qwen on llama.cpp</p>
+        <p class="go"><a href="https://github.com/ashirKhan007/incident-copilot">Code on GitHub</a></p>
+      </li>
+      <li><img src="img/self-healing-5g.webp" width="900" height="640" loading="lazy" alt="A radio tower sending signal to two phones">
+        <h3>Self-healing 5G</h3>
+        <p>A phone can show full signal and still have no internet. This controller detects the lost session in a 5G core lab and reconnects the phone.</p>
+        <p class="result">Simulated phones back online in under 40 seconds</p>
+        <p class="soft">TypeScript, Node.js, Open5GS, Kubernetes</p>
+        <p class="go"><a href="https://ashirkhan007.github.io/self-healing-5g/">Watch in 3D</a><a href="https://github.com/ashirKhan007/self-healing-5g">Code on GitHub</a></p>
+      </li>
+      <li><img src="img/revenue-assurance.webp" width="900" height="640" loading="lazy" alt="Parcels on a conveyor belt, one of them marked at the check gate">
+        <h3>Marketplace Revenue Assurance</h3>
+        <p>An ELT pipeline that compares marketplace orders with their payments and turns each problem into a case for a person to review.</p>
+        <p class="result">3,218 cases from nearly 100,000 orders in the public Olist dataset</p>
+        <p class="soft">PostgreSQL, dbt, Airflow, Python, Streamlit</p>
+        <p class="go"><a href="https://github.com/ashirKhan007/revenue-assurance">Code on GitHub</a></p>
+      </li>
+      <li><img src="img/payment-pack.webp" width="900" height="640" loading="lazy" alt="A phone with a paid QR code beside a tea stall">
+        <h3>Payment Pack</h3>
+        <p>A lab sample that keeps payments working after mobile data runs out, while the rest of the internet stays off.</p>
+        <p class="result">Ten taps on Pay take the money once</p>
+        <p class="soft">Node.js, TypeScript, React, PostgreSQL</p>
+        <p class="go"><a href="https://github.com/ashirKhan007/payment-pack">Code on GitHub</a></p>
+      </li>
+    </ul>
+    <p class="acts"><span class="key"><a href="projects.html"><span>View all projects</span><i></i></a></span><span class="soft">Four more, and two open source contributions</span></p>
+  </section>
+  <section id="experience" class="card left wide">
+    <i class="hole"></i><i class="hole"></i><i class="hole"></i><i class="hole"></i>
+    <p class="top"><b>C3</b> <span>Experience</span><i class="led"></i></p>
+    <h2>Where I have worked</h2>
+    <div class="entry"><p class="soft">June 2022 to October 2026</p>
+    <div><h3>Full Stack Developer</h3><p class="soft">FrontStory, remote</p>
+    <ul class="points">
+      <li><b>Built responsive websites and mobile apps</b> with WordPress, PHP, JavaScript and Flutter, from Figma designs to launch.</li>
+      <li><b>Designed MySQL databases and connected REST APIs</b>, and managed hosting, security and site performance.</li>
+      <li><b>Recovered a malware-infected hosting account</b> in about a week after the security scan and the backup had failed.</li>
+    </ul></div></div>
+  </section>
+  <section id="skills" class="card right">
+    <i class="hole"></i><i class="hole"></i><i class="hole"></i><i class="hole"></i>
+    <p class="top"><b>C4</b> <span>Skills</span><i class="led"></i></p>
+    <h2>What I work with</h2>
+    <dl class="skills"><div><dt>AI</dt><dd>LLM applications, prompt engineering, structured outputs, model evaluation, self-hosted models</dd></div>
+    <div><dt>Web and mobile</dt><dd>TypeScript, React, Node.js, Python, FastAPI, Flutter, WordPress, PHP</dd></div>
+    <div><dt>Data</dt><dd>SQL, PostgreSQL, MySQL, dbt, Airflow, Streamlit</dd></div>
+    <div><dt>Cloud and delivery</dt><dd>Docker, Kubernetes, Argo CD, Jenkins, GitHub Actions, Prometheus, Grafana</dd></div></dl>
+  </section>
+  <section id="education" class="card left">
+    <i class="hole"></i><i class="hole"></i><i class="hole"></i><i class="hole"></i>
+    <p class="top"><b>C5</b> <span>Education</span><i class="led"></i></p>
+    <h2>My degree</h2>
+    <div class="entry"><p class="soft">2016 to 2020</p><div><h3>BS Computer Science</h3><p class="soft">University of Lahore</p></div></div>
+  </section>
+  <section id="contact" class="card mid">
+    <i class="hole"></i><i class="hole"></i><i class="hole"></i><i class="hole"></i>
+    <p class="top"><b>C6</b> <span>Contact me</span><i class="led"></i></p>
+    <h2>Let us talk</h2>
+    <p>Do you have something to build, or something that keeps breaking? Send me a message on LinkedIn.</p>
+    <p class="acts"><span class="key"><a href="https://www.linkedin.com/in/ashir-khan-8a388b237/"><span>Message me</span><i></i></a></span><a href="https://github.com/ashirKhan007">GitHub</a></p>
+  </section>
+</main>
+<footer>Ashir Khan, Islamabad. Built with AI-assisted development.</footer>
+<script src="site.js"></script>
+</body>
+</html>
