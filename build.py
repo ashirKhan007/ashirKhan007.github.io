@@ -1,4 +1,5 @@
 """Writes index.html and projects.html. Change the text here, then run: python3 build.py"""
+API = 'https://ask-ashir.ask-ashir.workers.dev/'  # address of the Cloudflare worker in ask/; the question box is left out while this is empty
 GH = 'https://github.com/ashirKhan007/'
 P = [
  ('incident-copilot','Incident Copilot','AI incident response for Kubernetes. A rule engine and a self-hosted LLM find the root cause, a person approves the fix, and a failed fix is rolled back.','Correct on 7 of 8 unseen failures, with no wrong fix','Python, FastAPI, Kubernetes, Qwen on llama.cpp','A drone inspecting a payment shop that has failed',None),
@@ -42,7 +43,7 @@ def btn(text, href=None):
 def project(p):
     s,n,d,res,st,alt,demo = p
     more = f'<a href="{demo}">Watch in 3D</a>' if demo else ''
-    return f'''      <li><img src="img/{s}.webp" width="900" height="640" loading="lazy" alt="{alt}">
+    return f'''      <li id="{s}"><img src="img/{s}.webp" width="900" height="640" loading="lazy" alt="{alt}">
         <h3>{n}</h3>
         <p>{d}</p>
         <p class="result">{res}</p>
@@ -65,7 +66,7 @@ cards = [('start','C0','Start here','mid','''    <h1>Ashir Khan</h1>
     <ul class="grid">
 '''+'\n'.join(map(project,P[:4]))+'''
     </ul>
-    <p class="acts">'''+btn('View all projects','projects.html')+'''<span class="soft">Four more, and two open source contributions</span></p>
+    <p class="acts">'''+btn('View all projects','projects.html')+('<a href="projects.html#ask">Ask the AI about them</a>' if API else '')+'''<span class="soft">Four more, and two open source contributions</span></p>
 '''),
 ('experience','C3','Experience','left wide','''    <h2>Where I have worked</h2>
     <div class="entry"><p class="soft">June 2022 to October 2026</p>
@@ -94,8 +95,18 @@ end = '''</main>
 <script src="site.js"></script>
 '''
 nav = '<nav class="rail" aria-label="Sections">'+''.join(f'<a href="#{c[0]}"><span>{c[2]}</span></a>' for c in cards)+'</nav>\n'
-open('index.html','w').write(head('Ashir Khan, Full Stack AI Developer','Full Stack AI Developer in Islamabad, Pakistan. LLM applications, web and mobile development, data pipelines and Kubernetes.')+nav+'<main>\n'+''.join(card(*c) for c in cards)+end+'</body>\n</html>\n')
-open('projects.html','w').write(head('Projects by Ashir Khan','Eight public projects in AI, data, web and cloud by Ashir Khan, with test results and code.')+'<main>\n'+card('all','C2','<a href="index.html">Back to home</a>','mid wide','''    <h1 class="small">All projects</h1>
+open('index.html','w').write(head('Ashir Khan, Full Stack AI Developer','Full Stack AI Developer in Islamabad, Pakistan. LLM applications, web and mobile development, data pipelines and Kubernetes.')+nav+'<main>\n'+''.join(card(*c) for c in cards)+end+('<script src="ask.js"></script>\n' if API else '')+'</body>\n</html>\n')
+ASK = card('ask','AI','<a href="index.html">Back to home</a>','mid wide',f'''    <h1 class="small">Ask about my projects</h1>
+    <p>An open Qwen model answers from my project notes, in English, Roman Urdu or Urdu. If the notes do not say, it tells you so.</p>
+    <div id="talk" role="log" aria-label="Questions and answers"></div>
+    <form id="ask-form" data-api="{API}">
+      <label for="question">Your question</label>
+      <div class="ask"><input id="question" name="question" maxlength="300" autocomplete="off" placeholder="What does Incident Copilot do when it is not sure?" required>{btn('Ask')}</div>
+    </form>
+    <p class="tries"><button type="button">Which projects use React?</button><button type="button">Self-healing 5G kya masla hal karta hai?</button><button type="button">What is the hardest bug Ashir found?</button></p>
+    <p class="soft">AI can be wrong, so check the code on GitHub. Your question goes to Cloudflare, which runs the model.</p>
+''') if API else ''
+open('projects.html','w').write(head('Projects by Ashir Khan','Eight public projects in AI, data, web and cloud by Ashir Khan, with test results and code.')+'<main>\n'+ASK+card('all','C2','<a href="index.html">Back to home</a>','mid wide','''    '''+('<h2>All projects</h2>' if API else '<h1 class="small">All projects</h1>')+'''
     <p>The results come from recorded tests, and all the code is public.</p>
     <ul class="grid">
 '''+'\n'.join(map(project,P))+'\n    </ul>\n')+card('open','PR','Open source','mid wide','''    <h2>Open source contributions</h2>
@@ -104,4 +115,4 @@ open('projects.html','w').write(head('Projects by Ashir Khan','Eight public proj
       <li><b>Gradiant 5G charts:</b> a fix for an autoscaler that points at the wrong kind of workload. <a href="https://github.com/Gradiant/5g-charts/pull/256">Pull request submitted</a></li>
     </ul>
     <p class="soft">The 5G labs use Open5GS, UERANSIM and Gradiant charts, with simulated phones. Payment Pack uses made-up money. Projects were built with AI-assisted development.</p>
-''')+end+'</body>\n</html>\n')
+''')+end+('<script src="ask.js"></script>\n' if API else '')+'</body>\n</html>\n')

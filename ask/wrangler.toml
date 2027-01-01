@@ -1,0 +1,13 @@
+name = "ask-ashir"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+# 8 questions a minute for each visitor
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+simple = { limit = 8, period = 60 }

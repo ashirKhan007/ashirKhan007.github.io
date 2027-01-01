@@ -17,62 +17,75 @@
 <body>
 <button id="theme" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
 <main>
+  <section id="ask" class="card mid wide">
+    <i class="hole"></i><i class="hole"></i><i class="hole"></i><i class="hole"></i>
+    <p class="top"><b>AI</b> <span><a href="index.html">Back to home</a></span><i class="led"></i></p>
+    <h1 class="small">Ask about my projects</h1>
+    <p>An open Qwen model answers from my project notes, in English, Roman Urdu or Urdu. If the notes do not say, it tells you so.</p>
+    <div id="talk" role="log" aria-label="Questions and answers"></div>
+    <form id="ask-form" data-api="https://ask-ashir.ask-ashir.workers.dev/">
+      <label for="question">Your question</label>
+      <div class="ask"><input id="question" name="question" maxlength="300" autocomplete="off" placeholder="What does Incident Copilot do when it is not sure?" required><span class="key"><button type="submit"><span>Ask</span><i></i></button></span></div>
+    </form>
+    <p class="tries"><button type="button">Which projects use React?</button><button type="button">Self-healing 5G kya masla hal karta hai?</button><button type="button">What is the hardest bug Ashir found?</button></p>
+    <p class="soft">AI can be wrong, so check the code on GitHub. Your question goes to Cloudflare, which runs the model.</p>
+  </section>
   <section id="all" class="card mid wide">
     <i class="hole"></i><i class="hole"></i><i class="hole"></i><i class="hole"></i>
     <p class="top"><b>C2</b> <span><a href="index.html">Back to home</a></span><i class="led"></i></p>
-    <h1 class="small">All projects</h1>
+    <h2>All projects</h2>
     <p>The results come from recorded tests, and all the code is public.</p>
     <ul class="grid">
-      <li><img src="img/incident-copilot.webp" width="900" height="640" loading="lazy" alt="A drone inspecting a payment shop that has failed">
+      <li id="incident-copilot"><img src="img/incident-copilot.webp" width="900" height="640" loading="lazy" alt="A drone inspecting a payment shop that has failed">
         <h3>Incident Copilot</h3>
         <p>AI incident response for Kubernetes. A rule engine and a self-hosted LLM find the root cause, a person approves the fix, and a failed fix is rolled back.</p>
         <p class="result">Correct on 7 of 8 unseen failures, with no wrong fix</p>
         <p class="soft">Python, FastAPI, Kubernetes, Qwen on llama.cpp</p>
         <p class="go"><a href="https://github.com/ashirKhan007/incident-copilot">Code on GitHub</a></p>
       </li>
-      <li><img src="img/self-healing-5g.webp" width="900" height="640" loading="lazy" alt="A radio tower sending signal to two phones">
+      <li id="self-healing-5g"><img src="img/self-healing-5g.webp" width="900" height="640" loading="lazy" alt="A radio tower sending signal to two phones">
         <h3>Self-healing 5G</h3>
         <p>A phone can show full signal and still have no internet. This controller detects the lost session in a 5G core lab and reconnects the phone.</p>
         <p class="result">Simulated phones back online in under 40 seconds</p>
         <p class="soft">TypeScript, Node.js, Open5GS, Kubernetes</p>
         <p class="go"><a href="https://ashirkhan007.github.io/self-healing-5g/">Watch in 3D</a><a href="https://github.com/ashirKhan007/self-healing-5g">Code on GitHub</a></p>
       </li>
-      <li><img src="img/revenue-assurance.webp" width="900" height="640" loading="lazy" alt="Parcels on a conveyor belt, one of them marked at the check gate">
+      <li id="revenue-assurance"><img src="img/revenue-assurance.webp" width="900" height="640" loading="lazy" alt="Parcels on a conveyor belt, one of them marked at the check gate">
         <h3>Marketplace Revenue Assurance</h3>
         <p>An ELT pipeline that compares marketplace orders with their payments and turns each problem into a case for a person to review.</p>
         <p class="result">3,218 cases from nearly 100,000 orders in the public Olist dataset</p>
         <p class="soft">PostgreSQL, dbt, Airflow, Python, Streamlit</p>
         <p class="go"><a href="https://github.com/ashirKhan007/revenue-assurance">Code on GitHub</a></p>
       </li>
-      <li><img src="img/payment-pack.webp" width="900" height="640" loading="lazy" alt="A phone with a paid QR code beside a tea stall">
+      <li id="payment-pack"><img src="img/payment-pack.webp" width="900" height="640" loading="lazy" alt="A phone with a paid QR code beside a tea stall">
         <h3>Payment Pack</h3>
         <p>A lab sample that keeps payments working after mobile data runs out, while the rest of the internet stays off.</p>
         <p class="result">Ten taps on Pay take the money once</p>
         <p class="soft">Node.js, TypeScript, React, PostgreSQL</p>
         <p class="go"><a href="https://github.com/ashirKhan007/payment-pack">Code on GitHub</a></p>
       </li>
-      <li><img src="img/fake-customer.webp" width="900" height="640" loading="lazy" alt="A contact form sending a letter to a letter box">
+      <li id="fake-customer"><img src="img/fake-customer.webp" width="900" height="640" loading="lazy" alt="A contact form sending a letter to a letter box">
         <h3>Fake Customer</h3>
         <p>Sends a website's contact form like a real visitor, checks that the email arrives, and explains why if it does not.</p>
         <p class="result">No wrong cause in 54 lab checks</p>
         <p class="soft">Python, browser automation, Helm, Grafana</p>
         <p class="go"><a href="https://github.com/ashirKhan007/fake-customer">Code on GitHub</a></p>
       </li>
-      <li><img src="img/telco-5g-gitops.webp" width="900" height="640" loading="lazy" alt="Server racks connected to a radio tower">
+      <li id="telco-5g-gitops"><img src="img/telco-5g-gitops.webp" width="900" height="640" loading="lazy" alt="Server racks connected to a radio tower">
         <h3>Telco 5G GitOps</h3>
         <p>A 5G core lab deployed by Argo CD and broken on purpose in CI, to measure what really recovers.</p>
         <p class="result">Five failure drills on every push to main</p>
         <p class="soft">Argo CD, Jenkins, Prometheus, Grafana</p>
         <p class="go"><a href="https://github.com/ashirKhan007/telco-5g-gitops">Code on GitHub</a></p>
       </li>
-      <li><img src="img/ingress-to-gateway.webp" width="900" height="640" loading="lazy" alt="A rickshaw driving from an old gate to a new gate">
+      <li id="ingress-to-gateway"><img src="img/ingress-to-gateway.webp" width="900" height="640" loading="lazy" alt="A rickshaw driving from an old gate to a new gate">
         <h3>Ingress to Gateway</h3>
         <p>Moves a demo shop from the retired ingress-nginx to Gateway API in steps, with automatic rollback.</p>
         <p class="result">0 of 375 shopping trips failed during the move</p>
         <p class="soft">Kubernetes, Envoy Gateway, Python</p>
         <p class="go"><a href="https://github.com/ashirKhan007/ingress-to-gateway">Code on GitHub</a></p>
       </li>
-      <li><img src="img/kube-triage.webp" width="900" height="640" loading="lazy" alt="A magnifying glass over a stack of parcels">
+      <li id="kube-triage"><img src="img/kube-triage.webp" width="900" height="640" loading="lazy" alt="A magnifying glass over a stack of parcels">
         <h3>Kube Triage</h3>
         <p>Reads a failing pod's status, events and logs, masks private data, then explains the likely cause.</p>
         <p class="result">Still answers from its rules when the AI is down</p>
@@ -94,5 +107,6 @@
 </main>
 <footer>Ashir Khan, Islamabad. Built with AI-assisted development.</footer>
 <script src="site.js"></script>
+<script src="ask.js"></script>
 </body>
 </html>

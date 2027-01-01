@@ -40,28 +40,28 @@
     <p class="top"><b>C2</b> <span>My projects</span><i class="led"></i></p>
     <h2>What I have built</h2>
     <ul class="grid">
-      <li><img src="img/incident-copilot.webp" width="900" height="640" loading="lazy" alt="A drone inspecting a payment shop that has failed">
+      <li id="incident-copilot"><img src="img/incident-copilot.webp" width="900" height="640" loading="lazy" alt="A drone inspecting a payment shop that has failed">
         <h3>Incident Copilot</h3>
         <p>AI incident response for Kubernetes. A rule engine and a self-hosted LLM find the root cause, a person approves the fix, and a failed fix is rolled back.</p>
         <p class="result">Correct on 7 of 8 unseen failures, with no wrong fix</p>
         <p class="soft">Python, FastAPI, Kubernetes, Qwen on llama.cpp</p>
         <p class="go"><a href="https://github.com/ashirKhan007/incident-copilot">Code on GitHub</a></p>
       </li>
-      <li><img src="img/self-healing-5g.webp" width="900" height="640" loading="lazy" alt="A radio tower sending signal to two phones">
+      <li id="self-healing-5g"><img src="img/self-healing-5g.webp" width="900" height="640" loading="lazy" alt="A radio tower sending signal to two phones">
         <h3>Self-healing 5G</h3>
         <p>A phone can show full signal and still have no internet. This controller detects the lost session in a 5G core lab and reconnects the phone.</p>
         <p class="result">Simulated phones back online in under 40 seconds</p>
         <p class="soft">TypeScript, Node.js, Open5GS, Kubernetes</p>
         <p class="go"><a href="https://ashirkhan007.github.io/self-healing-5g/">Watch in 3D</a><a href="https://github.com/ashirKhan007/self-healing-5g">Code on GitHub</a></p>
       </li>
-      <li><img src="img/revenue-assurance.webp" width="900" height="640" loading="lazy" alt="Parcels on a conveyor belt, one of them marked at the check gate">
+      <li id="revenue-assurance"><img src="img/revenue-assurance.webp" width="900" height="640" loading="lazy" alt="Parcels on a conveyor belt, one of them marked at the check gate">
         <h3>Marketplace Revenue Assurance</h3>
         <p>An ELT pipeline that compares marketplace orders with their payments and turns each problem into a case for a person to review.</p>
         <p class="result">3,218 cases from nearly 100,000 orders in the public Olist dataset</p>
         <p class="soft">PostgreSQL, dbt, Airflow, Python, Streamlit</p>
         <p class="go"><a href="https://github.com/ashirKhan007/revenue-assurance">Code on GitHub</a></p>
       </li>
-      <li><img src="img/payment-pack.webp" width="900" height="640" loading="lazy" alt="A phone with a paid QR code beside a tea stall">
+      <li id="payment-pack"><img src="img/payment-pack.webp" width="900" height="640" loading="lazy" alt="A phone with a paid QR code beside a tea stall">
         <h3>Payment Pack</h3>
         <p>A lab sample that keeps payments working after mobile data runs out, while the rest of the internet stays off.</p>
         <p class="result">Ten taps on Pay take the money once</p>
@@ -69,7 +69,7 @@
         <p class="go"><a href="https://github.com/ashirKhan007/payment-pack">Code on GitHub</a></p>
       </li>
     </ul>
-    <p class="acts"><span class="key"><a href="projects.html"><span>View all projects</span><i></i></a></span><span class="soft">Four more, and two open source contributions</span></p>
+    <p class="acts"><span class="key"><a href="projects.html"><span>View all projects</span><i></i></a></span><a href="projects.html#ask">Ask the AI about them</a><span class="soft">Four more, and two open source contributions</span></p>
   </section>
   <section id="experience" class="card left wide">
     <i class="hole"></i><i class="hole"></i><i class="hole"></i><i class="hole"></i>
@@ -108,5 +108,6 @@
 </main>
 <footer>Ashir Khan, Islamabad. Built with AI-assisted development.</footer>
 <script src="site.js"></script>
+<script src="ask.js"></script>
 </body>
 </html>

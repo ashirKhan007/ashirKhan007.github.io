@@ -76,6 +76,17 @@ input::placeholder,textarea::placeholder{color:var(--soft);opacity:1}
 input:focus,textarea:focus{outline:0;border-color:var(--acc)}
 form .key{justify-self:start;margin-top:18px}
 #sent{margin:6px 0 0}
+form .ask{display:flex;gap:16px;align-items:center}.ask input{min-height:58px}.ask .key{margin:0;flex:none}
+#ask-form{margin:22px 0 16px}
+#talk:not(:empty){border-bottom:1px solid var(--line);padding-bottom:10px}
+#talk .q{color:var(--ink);font-weight:650;margin:22px 0 6px;overflow-wrap:anywhere}
+#talk .a{border-left:3px solid var(--acc);padding-left:16px;white-space:pre-line;overflow-wrap:anywhere}
+#talk .a.fail{border-color:var(--soft)}
+#talk .wait{color:var(--soft)}#talk .from{padding-left:19px;font-size:15px}#talk .from a{margin-right:18px;display:inline-block;padding:4px 0}
+.tries{display:flex;flex-wrap:wrap;gap:8px;max-width:none}
+.tries button{font:inherit;font-size:15px;text-align:left;color:var(--text);background:none;border:1px solid var(--line);border-radius:4px;padding:9px 13px;min-height:44px;cursor:pointer}
+.tries button:hover{border-color:var(--acc);color:var(--ink)}
+form.busy .key i{opacity:1;animation:blink .7s infinite alternate}@keyframes blink{to{opacity:.15}}
 footer{text-align:center;color:var(--soft);font-size:15px;padding:0 20px 48px}
 
 #theme{position:fixed;z-index:5;right:18px;top:12px;width:44px;height:44px;border:0;background:none;color:var(--soft);cursor:pointer;display:grid;place-items:center}
@@ -89,5 +100,5 @@ footer{text-align:center;color:var(--soft);font-size:15px;padding:0 20px 48px}
 
 @media(max-width:1230px){main{padding-right:76px}}
 @media(max-width:860px){.rail{display:none}#theme{position:absolute}main{padding-inline:14px;gap:120px}}
-@media(max-width:620px){.card{padding:26px 22px 40px}.grid,.entry{grid-template-columns:minmax(0,1fr)}.rows div{display:block}.bar{gap:4px}}
+@media(max-width:620px){form .ask{display:grid}.ask .key{justify-self:start}.card{padding:26px 22px 40px}.grid,.entry{grid-template-columns:minmax(0,1fr)}.rows div{display:block}.bar{gap:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
